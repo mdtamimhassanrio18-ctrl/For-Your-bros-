@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8b8b8">
+<title>A Little New Year Surprise</title>
+<style>
+  :root {
+    --pink: #f8b8b8;
+    --rose: #f47f8b;
+    --deep: #d93f68;
+    --cream: #fff8f1;
+    --ink: #743d4c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    color: var(--cream);
+    font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(circle at 15% 18%, rgba(255,255,255,.42) 0 2px, transparent 3px),
+      radial-gradient(circle at 83% 27%, rgba(255,255,255,.32) 0 3px, transparent 4px),
+      radial-gradient(circle at 22% 80%, rgba(255,255,255,.25) 0 2px, transparent 3px),
+      linear-gradient(135deg, #f9c3c1, #f39aa2 55%, #ee8996);
+    background-size: 170px 170px, 220px 220px, 190px 190px, auto;
+  }
+  .glow {
+    position: fixed; width: 60vmax; height: 60vmax; border-radius: 50%;
+    background: rgba(255,255,255,.12); filter: blur(70px); pointer-events: none;
+  }
+  .glow.one { top: -35vmax; left: -20vmax; }
+  .glow.two { right: -35vmax; bottom: -40vmax; }
+  main {
+    position: relative; z-index: 1; width: min(920px, 100%);
+    min-height: min(610px, calc(100vh - 48px));
+    display: grid; place-items: center; text-align: center;
+    padding: clamp(28px, 6vw, 76px);
+    border: 1px solid rgba(255,255,255,.32);
+    border-radius: 30px;
+    background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.07));
+    box-shadow: 0 28px 80px rgba(151, 54, 78, .18), inset 0 1px rgba(255,255,255,.3);
+    backdrop-filter: blur(12px);
+  }
+  .content { max-width: 650px; }
+  .eyebrow {
+    margin: 0 0 14px; letter-spacing: .22em; text-transform: uppercase;
+    font-size: 11px; font-weight: 700; color: rgba(255,248,241,.85);
+  }
+  h1 {
+    margin: 0; font-size: clamp(42px, 8vw, 82px); line-height: .98;
+    letter-spacing: -.065em; font-weight: 800;
+    text-shadow: 0 5px 20px rgba(157,47,76,.12);
+  }
+  h1 span { color: #fff7e9; }
+  .note {
+    max-width: 490px; margin: 24px auto 0; color: rgba(255,250,245,.92);
+    font-size: clamp(15px, 2vw, 18px); line-height: 1.75;
+  }
+  .signature { margin: 14px 0 0; color: rgba(255,250,245,.8); font-size: 14px; }
+  .gift-wrap { margin: 34px auto 0; display: grid; justify-items: center; gap: 12px; }
+  .gift-button {
+    position: relative; width: 128px; height: 116px; border: 0; padding: 0;
+    background: transparent; cursor: pointer; outline-offset: 8px;
+    filter: drop-shadow(0 13px 12px rgba(125,38,62,.2));
+    transition: transform .25s ease;
+  }
+  .gift-button:hover { transform: translateY(-6px) rotate(-2deg); }
+  .gift-button:active { transform: translateY(1px) scale(.97); }
+  .box {
+    position: absolute; left: 12px; bottom: 4px; width: 104px; height: 70px;
+    border-radius: 8px 8px 13px 13px;
+    background: linear-gradient(110deg, #d83e68, #ef6680 55%, #d93e68);
+    box-shadow: inset -9px 0 rgba(142,31,66,.12), inset 0 5px rgba(255,255,255,.14);
+  }
+  .box::before {
+    content: ""; position: absolute; left: 42px; top: 0; width: 20px; height: 100%;
+    background: #ffe1bd; opacity: .95;
+  }
+  .lid {
+    position: absolute; z-index: 2; left: 5px; top: 28px; width: 118px; height: 23px;
+    border-radius: 7px; background: linear-gradient(#ff8da0, #e95176);
+    box-shadow: inset 0 3px rgba(255,255,255,.24);
+    transform-origin: 12% 90%; transition: transform .65s cubic-bezier(.2,.8,.2,1), top .65s;
+  }
+  .lid::after {
+    content: ""; position: absolute; left: 48px; top: 0; width: 20px; height: 100%;
+    background: #ffe1bd;
+  }
+  .bow {
+    position: absolute; z-index: 3; left: 48px; top: 1px; width: 34px; height: 28px;
+  }
+  .bow::before, .bow::after {
+    content: ""; position: absolute; top: 1px; width: 23px; height: 18px;
+    border: 7px solid #ffe4c4; border-radius: 80% 80% 15% 80%;
+  }
+  .bow::before { left: -13px; transform: rotate(28deg); }
+  .bow::after { right: -13px; transform: scaleX(-1) rotate(28deg); }
+  .bow i {
+    position: absolute; left: 10px; top: 12px; width: 14px; height: 14px;
+    border-radius: 50%; background: #fff0d8; z-index: 2;
+  }
+  .gift-button.open .lid { transform: translate(-28px,-49px) rotate(-25deg); }
+  .gift-button.open .bow { transform: translate(-17px,-48px) rotate(-20deg); transition: transform .65s; }
+  .gift-button.open .box { animation: pop .55s ease; }
+  @keyframes pop { 50% { transform: translateY(-8px); } }
+  .hint { margin: 0; font-size: 12px; letter-spacing: .08em; color: rgba(255,250,245,.82); }
+  .status { min-height: 22px; margin: 3px 0 0; font-size: 13px; color: #fff9ef; }
+  .sparkle {
+    position: absolute; color: rgba(255,248,232,.9); font-size: 19px;
+    animation: twinkle 2.5s ease-in-out infinite;
+  }
+  .s1 { top: 15%; left: 12%; } .s2 { top: 24%; right: 13%; animation-delay: .8s; }
+  .s3 { bottom: 15%; left: 19%; animation-delay: 1.3s; } .s4 { bottom: 20%; right: 17%; animation-delay: .4s; }
+  @keyframes twinkle { 0%,100% { opacity: .3; transform: scale(.8) rotate(0); } 50% { opacity: 1; transform: scale(1.25) rotate(18deg); } }
+  .confetti { position: fixed; top: -20px; width: 8px; height: 13px; border-radius: 2px; pointer-events: none; animation: fall 3.5s linear forwards; z-index: 5; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .15; } }
+  @media (max-width: 520px) {
+    main { min-height: calc(100vh - 32px); padding: 34px 22px; border-radius: 24px; }
+    .note { margin-top: 19px; }
+    .gift-wrap { margin-top: 28px; }
+    .sparkle.s1 { left: 7%; } .sparkle.s2 { right: 7%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="glow one"></div><div class="glow two"></div>
+<main>
+  <span class="sparkle s1">✦</span><span class="sparkle s2">✧</span>
+  <span class="sparkle s3">✧</span><span class="sparkle s4">✦</span>
+  <section class="content">
+    <p class="eyebrow">A little something for you</p>
+    <h1>Happy New<br><span>Year 2027!</span></h1>
+    <p class="note">
+      May this new year bring you gentle mornings, unexpected happiness,
+      brave new beginnings, and a thousand little reasons to smile.
+      Whatever the year holds, I hope it brings you closer to the things
+      that make your heart feel at home.
+    </p>
+    <p class="signature">Wishing you a beautiful year ahead ♡</p>
+    <p class="signature" style="margin-top:22px; letter-spacing:.08em;">by Smileツ</p>
+    <div class="gift-wrap">
+      <button class="gift-button" id="gift" type="button" aria-label="Open your New Year gift" aria-expanded="false">
+        <span class="lid"></span><span class="bow"><i></i></span><span class="box"></span>
+      </button>
+      <p class="hint" id="hint">A little surprise is waiting inside — tap the gift</p>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+<audio id="surpriseAudio" preload="none"></audio>
+<script>
+  // When you send your audio, place the file beside this HTML and set its name here.
+  // Example: const AUDIO_SRC = "new-year-song.mp3";
+  const AUDIO_SRC = "new_year_surprise_audio.mp3";
+
+  const gift = document.getElementById("gift");
+  const hint = document.getElementById("hint");
+  const status = document.getElementById("status");
+  const audio = document.getElementById("surpriseAudio");
+  let opened = false;
+
+  function closeGift() {
+    gift.classList.remove("open");
+    gift.setAttribute("aria-expanded", "false");
+    hint.textContent = "A little surprise is waiting inside — tap the gift";
+  }
+
+  gift.addEventListener("click", async () => {
+    if (audio.paused) {
+      gift.classList.add("open");
+      gift.setAttribute("aria-expanded", "true");
+      hint.textContent = "Your little surprise is open ♡";
+      if (!opened) {
+        opened = true;
+        makeConfetti();
+      }
+      try {
+        if (!audio.src) audio.src = AUDIO_SRC;
+        await audio.play();
+        status.textContent = "A little music, just for you ♡";
+        hint.textContent = "Enjoy your little New Year surprise";
+      } catch {
+        closeGift();
+        status.textContent = "Couldn't play the audio — please try again.";
+      }
+    } else {
+      audio.pause();
+      closeGift();
+      status.textContent = "Music paused";
+    }
+  });
+
+  audio.addEventListener("ended", () => {
+    closeGift();
+    status.textContent = "Hope this made you smile ♡";
+  });
+
+  audio.addEventListener("pause", () => {
+    if (!audio.ended) closeGift();
+  });
+
+  function makeConfetti() {
+    const pieces = ["#fff1d8", "#d93f68", "#ffdf9e", "#fff8f1", "#b94a69"];
+    for (let i = 0; i < 42; i++) {
+      const piece = document.createElement("i");
+      piece.className = "confetti";
+      piece.style.left = Math.random() * 100 + "vw";
+      piece.style.background = pieces[Math.floor(Math.random() * pieces.length)];
+      piece.style.animationDelay = Math.random() * .8 + "s";
+      piece.style.animationDuration = (2.5 + Math.random() * 2) + "s";
+      piece.style.transform = `rotate(${Math.random() * 180}deg)`;
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 5500);
+    }
+  }
+</script>
+</body>
+</html>
